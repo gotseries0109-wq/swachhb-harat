@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Swachh Bharat Abhiyan</title>
+  <link href="https://fonts.googleapis.com/css2?family=Yatra+One&family=Poppins:wght@300;400;600;700&family=Baloo+2:wght@700;800&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --saffron: #FF6B00;
+      --deep-green: #138808;
+      --navy: #000080;
+      --cream: #FFF8EE;
+      --gold: #FFD700;
+      --white: #ffffff;
+      --text-dark: #1a1a2e;
+      --shadow: 0 8px 32px rgba(0,0,0,0.12);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: var(--cream);
+      color: var(--text-dark);
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; width: 100%; z-index: 1000;
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 3px solid var(--saffron);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0.75rem 2rem;
+      box-shadow: 0 2px 20px rgba(255,107,0,0.15);
+    }
+    .nav-logo {
+      display: flex; align-items: center; gap: 0.6rem;
+      font-family: 'Baloo 2', cursive;
+      font-size: 1.4rem; font-weight: 800;
+      color: var(--saffron);
+      letter-spacing: -0.5px;
+    }
+    .nav-logo span { color: var(--deep-green); }
+    .nav-flag {
+      width: 36px; height: 24px; border-radius: 3px;
+      background: linear-gradient(to bottom,
+        var(--saffron) 0%, var(--saffron) 33.3%,
+        var(--white) 33.3%, var(--white) 66.6%,
+        var(--deep-green) 66.6%, var(--deep-green) 100%);
+      position: relative;
+    }
+    .nav-flag::after {
+      content: '●'; position: absolute;
+      top: 50%; left: 50%; transform: translate(-50%,-50%);
+      font-size: 12px; color: var(--navy); line-height: 1;
+    }
+    .nav-links { display: flex; gap: 1.8rem; list-style: none; }
+    .nav-links a {
+      text-decoration: none; color: var(--text-dark);
+      font-weight: 600; font-size: 0.85rem;
+      letter-spacing: 0.5px; text-transform: uppercase;
+      transition: color 0.3s; position: relative;
+    }
+    .nav-links a::after {
+      content: ''; position: absolute; bottom: -4px; left: 0;
+      width: 0; height: 2px; background: var(--saffron);
+      transition: width 0.3s;
+    }
+    .nav-links a:hover { color: var(--saffron); }
+    .nav-links a:hover::after { width: 100%; }
+    .hamburger { display: none; font-size: 1.5rem; cursor: pointer; color: var(--saffron); }
+
+    /* ── HERO ── */
+    #home {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #FF6B00 0%, #FF9F45 30%, #138808 70%, #0A5C0A 100%);
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      text-align: center; padding: 6rem 2rem 3rem;
+      position: relative; overflow: hidden;
+    }
+    #home::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+    .hero-badge {
+      background: rgba(255,255,255,0.2);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,0.4);
+      border-radius: 50px;
+      padding: 0.4rem 1.2rem;
+      font-size: 0.8rem; font-weight: 600;
+      color: var(--white); letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+      animation: fadeInDown 0.8s ease forwards;
+    }
+    .hero-title {
+      font-family: 'Yatra One', cursive;
+      font-size: clamp(2.8rem, 8vw, 6rem);
+      color: var(--white);
+      text-shadow: 0 4px 20px rgba(0,0,0,0.3);
+      line-height: 1.1;
+      animation: fadeInUp 0.8s ease 0.2s both;
+    }
+    .hero-title span { color: var(--gold); }
+    .hero-subtitle {
+      font-size: clamp(1rem, 2.5vw, 1.3rem);
+      color: rgba(255,255,255,0.9);
+      max-width: 600px;
+      margin: 1.5rem auto 2.5rem;
+      line-height: 1.7;
+      animation: fadeInUp 0.8s ease 0.4s both;
+    }
+    .hero-cta {
+      display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center;
+      animation: fadeInUp 0.8s ease 0.6s both;
+    }
+    .btn {
+      padding: 0.8rem 2rem; border-radius: 50px;
+      font-weight: 700; font-size: 0.95rem;
+      cursor: pointer; transition: all 0.3s;
+      text-decoration: none; display: inline-block;
+      letter-spacing: 0.5px;
+    }
+    .btn-primary {
+      background: var(--white); color: var(--saffron);
+      box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+    }
+    .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 8px 30px rgba(0,0,0,0.3); }
+    .btn-outline {
+      background: transparent;
+      border: 2px solid var(--white);
+      color: var(--white);
+    }
+    .btn-outline:hover { background: var(--white); color: var(--deep-green); transform: translateY(-3px); }
+
+    .hero-stats {
+      display: flex; gap: 3rem; margin-top: 4rem;
+      animation: fadeInUp 0.8s ease 0.8s both;
+      flex-wrap: wrap; justify-content: center;
+    }
+    .stat { text-align: center; }
+    .stat-num {
+      font-family: 'Baloo 2', cursive;
+      font-size: 2.2rem; font-weight: 800;
+      color: var(--gold); display: block;
+    }
+    .stat-label { font-size: 0.8rem; color: rgba(255,255,255,0.8); font-weight: 500; }
+
+    /* ── SECTION WRAPPER ── */
+    .section { padding: 5rem 2rem; }
+    .container { max-width: 1100px; margin: 0 auto; }
+    .section-tag {
+      font-size: 0.75rem; font-weight: 700;
+      letter-spacing: 3px; text-transform: uppercase;
+      color: var(--saffron); margin-bottom: 0.5rem;
+    }
+    .section-title {
+      font-family: 'Baloo 2', cursive;
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      color: var(--text-dark); line-height: 1.2;
+      margin-bottom: 1rem;
+    }
+    .section-title span { color: var(--saffron); }
+    .section-desc {
+      font-size: 1rem; color: #555; max-width: 600px;
+      line-height: 1.8; margin-bottom: 3rem;
+    }
+    .divider {
+      width: 60px; height: 4px;
+      background: linear-gradient(90deg, var(--saffron), var(--deep-green));
+      border-radius: 2px; margin: 0.8rem 0 1.5rem;
+    }
+
+    /* ── ABOUT ── */
+    #about { background: var(--white); }
+    .about-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 4rem; align-items: center;
+    }
+    .about-img-wrap {
+      position: relative; border-radius: 20px; overflow: hidden;
+    }
+    .about-img-wrap img {
+      width: 100%; height: 380px; object-fit: cover;
+      border-radius: 20px;
+      transition: transform 0.5s;
+    }
+    .about-img-wrap:hover img { transform: scale(1.04); }
+    .about-img-wrap::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(19,136,8,0.3), transparent);
+      border-radius: 20px;
+    }
+    .about-badge {
+      position: absolute; bottom: 1.5rem; left: 1.5rem; z-index: 2;
+      background: var(--white); border-radius: 12px;
+      padding: 0.8rem 1.2rem;
+      box-shadow: var(--shadow);
+    }
+    .about-badge strong { display: block; font-size: 1.4rem; color: var(--saffron); }
+    .about-badge span { font-size: 0.75rem; color: #888; }
+    .timeline { list-style: none; margin-top: 1.5rem; }
+    .timeline li {
+      padding: 0.8rem 0 0.8rem 1.5rem;
+      border-left: 3px solid var(--saffron);
+      position: relative; margin-bottom: 0.5rem;
+    }
+    .timeline li::before {
+      content: '';
+      width: 10px; height: 10px; border-radius: 50%;
+      background: var(--saffron);
+      position: absolute; left: -6.5px; top: 50%; transform: translateY(-50%);
+    }
+    .timeline li strong { color: var(--deep-green); display: block; font-size: 0.9rem; }
+    .timeline li span { font-size: 0.82rem; color: #666; }
+
+    /* ── TIPS ── */
+    #tips { background: linear-gradient(180deg, #f0faf0 0%, var(--cream) 100%); }
+    .tips-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+    .tip-card {
+      background: var(--white); border-radius: 16px;
+      padding: 2rem; box-shadow: var(--shadow);
+      border-top: 4px solid transparent;
+      transition: all 0.3s; cursor: default;
+      position: relative; overflow: hidden;
+    }
+    .tip-card::before {
+      content: ''; position: absolute;
+      top: 0; left: 0; right: 0; height: 4px;
+      background: linear-gradient(90deg, var(--saffron), var(--deep-green));
+      border-radius: 16px 16px 0 0;
+    }
+    .tip-card:hover { transform: translateY(-6px); box-shadow: 0 16px 48px rgba(0,0,0,0.14); }
+    .tip-icon {
+      font-size: 2.8rem; margin-bottom: 1rem; display: block;
+    }
+    .tip-card h3 {
+      font-family: 'Baloo 2', cursive; font-size: 1.15rem;
+      color: var(--text-dark); margin-bottom: 0.5rem;
+    }
+    .tip-card p { font-size: 0.87rem; color: #666; line-height: 1.7; }
+
+    /* ── GALLERY ── */
+    #gallery { background: var(--white); }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: auto;
+      gap: 1rem;
+    }
+    .gallery-item {
+      position: relative; overflow: hidden; border-radius: 14px;
+      cursor: pointer; background: #eee;
+    }
+    .gallery-item:first-child { grid-column: span 2; grid-row: span 2; }
+    .gallery-item img {
+      width: 100%; height: 100%; object-fit: cover;
+      min-height: 180px;
+      transition: transform 0.5s;
+    }
+    .gallery-item:first-child img { min-height: 380px; }
+    .gallery-item:hover img { transform: scale(1.08); }
+    .gallery-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.6), transparent);
+      opacity: 0; transition: opacity 0.3s;
+      display: flex; align-items: flex-end; padding: 1rem;
+    }
+    .gallery-item:hover .gallery-overlay { opacity: 1; }
+    .gallery-overlay span { color: var(--white); font-size: 0.85rem; font-weight: 600; }
+
+    /* ── GET INVOLVED ── */
+    #involved { background: linear-gradient(135deg, #FF6B00 0%, #e05500 100%); }
+    #involved .section-title { color: var(--white); }
+    #involved .section-tag { color: var(--gold); }
+    #involved .section-desc { color: rgba(255,255,255,0.85); }
+    .involved-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.5rem;
+    }
+    .involve-card {
+      background: rgba(255,255,255,0.12);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.25);
+      border-radius: 16px; padding: 2rem; text-align: center;
+      transition: all 0.3s; color: var(--white);
+    }
+    .involve-card:hover { background: rgba(255,255,255,0.22); transform: translateY(-6px); }
+    .involve-card .i-icon { font-size: 2.5rem; display: block; margin-bottom: 1rem; }
+    .involve-card h3 { font-family: 'Baloo 2', cursive; font-size: 1.1rem; margin-bottom: 0.5rem; }
+    .involve-card p { font-size: 0.83rem; opacity: 0.85; line-height: 1.6; }
+
+    /* ── CONTACT ── */
+    #contact { background: var(--cream); }
+    .contact-wrap {
+      display: grid; grid-template-columns: 1fr 1.2fr;
+      gap: 4rem; align-items: start;
+    }
+    .contact-info h3 {
+      font-family: 'Baloo 2', cursive; font-size: 1.5rem;
+      color: var(--text-dark); margin-bottom: 1rem;
+    }
+    .contact-info p { font-size: 0.9rem; color: #666; line-height: 1.8; margin-bottom: 1.5rem; }
+    .contact-fact {
+      display: flex; gap: 0.8rem; align-items: flex-start;
+      margin-bottom: 1rem;
+    }
+    .contact-fact .cf-icon {
+      width: 40px; height: 40px; border-radius: 10px;
+      background: linear-gradient(135deg, var(--saffron), #ff9f45);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem; flex-shrink: 0;
+    }
+    .contact-fact p { font-size: 0.85rem; color: #666; margin: 0; }
+    .contact-fact strong { display: block; color: var(--text-dark); font-size: 0.9rem; }
+    .feedback-form { background: var(--white); border-radius: 20px; padding: 2rem; box-shadow: var(--shadow); }
+    .feedback-form h3 {
+      font-family: 'Baloo 2', cursive; font-size: 1.4rem;
+      color: var(--text-dark); margin-bottom: 1.5rem;
+    }
+    .form-group { margin-bottom: 1.2rem; }
+    .form-group label {
+      display: block; font-size: 0.82rem; font-weight: 600;
+      color: #444; margin-bottom: 0.4rem;
+    }
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      width: 100%; padding: 0.75rem 1rem;
+      border: 2px solid #e8e8e8; border-radius: 10px;
+      font-family: 'Poppins', sans-serif; font-size: 0.88rem;
+      outline: none; transition: border-color 0.3s;
+      background: #fafafa;
+    }
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus { border-color: var(--saffron); background: var(--white); }
+    .form-group textarea { height: 110px; resize: vertical; }
+    .submit-btn {
+      width: 100%; padding: 0.9rem;
+      background: linear-gradient(135deg, var(--saffron), #e05500);
+      color: var(--white); border: none; border-radius: 10px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 1rem; font-weight: 700;
+      cursor: pointer; transition: all 0.3s;
+      letter-spacing: 0.5px;
+    }
+    .submit-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(255,107,0,0.4); }
+    .success-msg {
+      display: none; text-align: center; padding: 1rem;
+      background: #e8f8e8; border-radius: 10px;
+      color: var(--deep-green); font-weight: 600; font-size: 0.9rem;
+      margin-top: 1rem;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--text-dark); color: rgba(255,255,255,0.7);
+      padding: 2.5rem 2rem; text-align: center;
+    }
+    footer .footer-logo {
+      font-family: 'Baloo 2', cursive; font-size: 1.6rem;
+      color: var(--saffron); font-weight: 800;
+    }
+    footer .footer-logo span { color: var(--deep-green); }
+    footer p { font-size: 0.82rem; margin-top: 0.5rem; }
+    footer .footer-links { display: flex; gap: 1.5rem; justify-content: center; margin: 1rem 0; flex-wrap: wrap; }
+    footer .footer-links a {
+      color: rgba(255,255,255,0.6); text-decoration: none;
+      font-size: 0.82rem; transition: color 0.3s;
+    }
+    footer .footer-links a:hover { color: var(--saffron); }
+    .tricolor-bar {
+      height: 4px;
+      background: linear-gradient(90deg, var(--saffron) 33.3%, var(--white) 33.3%, var(--white) 66.6%, var(--deep-green) 66.6%);
+      margin-bottom: 2rem;
+    }
+
+    /* ── SCROLL TOP ── */
+    #scrollTop {
+      position: fixed; bottom: 2rem; right: 2rem; z-index: 999;
+      width: 48px; height: 48px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--saffron), #e05500);
+      color: var(--white); border: none; cursor: pointer;
+      font-size: 1.2rem; display: none;
+      align-items: center; justify-content: center;
+      box-shadow: 0 4px 20px rgba(255,107,0,0.4);
+      transition: all 0.3s;
+    }
+    #scrollTop:hover { transform: scale(1.1); }
+    #scrollTop.visible { display: flex; }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .reveal {
+      opacity: 0; transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ── MOBILE NAV ── */
+    @media (max-width: 768px) {
+      .nav-links { display: none; flex-direction: column; gap: 1rem; position: absolute; top: 100%; left: 0; right: 0; background: var(--white); padding: 1.5rem 2rem; box-shadow: 0 8px 20px rgba(0,0,0,0.1); }
+      .nav-links.open { display: flex; }
+      .hamburger { display: block; }
+      .about-grid, .contact-wrap { grid-template-columns: 1fr; }
+      .gallery-grid { grid-template-columns: 1fr 1fr; }
+      .gallery-item:first-child { grid-column: span 2; }
+    }
+    @media (max-width: 480px) {
+      .gallery-grid { grid-template-columns: 1fr; }
+      .gallery-item:first-child { grid-column: span 1; }
+      .hero-stats { gap: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <div class="nav-flag"></div>
+    Swachh <span>Bharat</span>
+  </div>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#tips">Tips</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#involved">Get Involved</a></li>
+    <!-- <li><a href="#contact">Contact</a></li> -->
+  </ul>
+  <div class="hamburger" onclick="toggleNav()">☰</div>
+</nav>
+
+<!-- HERO -->
+<section id="home">
+  <div class="hero-badge">🇮🇳 Launched October 2, 2014</div>
+  <h1 class="hero-title">स्वच्छ भारत<br/><span>Clean India Mission</span></h1>
+  <p class="hero-subtitle">
+    Together we can build a cleaner, greener, healthier India.
+    Every small act — using a dustbin, segregating waste — creates a
+    big difference for our nation.
+  </p>
+  <div class="hero-cta">
+    <a href="#about" class="btn btn-primary">Learn More</a>
+    <a href="#involved" class="btn btn-outline">Get Involved</a>
+  </div>
+  <div class="hero-stats">
+    <div class="stat"><span class="stat-num">10Cr+</span><span class="stat-label">Toilets Built</span></div>
+    <div class="stat"><span class="stat-num">6 Lakh+</span><span class="stat-label">Villages ODF</span></div>
+    <div class="stat"><span class="stat-num">500+</span><span class="stat-label">Cities Cleaned</span></div>
+    <div class="stat"><span class="stat-num">130Cr</span><span class="stat-label">Citizens United</span></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="section">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-img-wrap reveal">
+        <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=700&q=80" alt="Community clean-up drive"/>
+        <div class="about-badge">
+          <strong>2014</strong>
+          <span>Year of Launch</span>
+        </div>
+      </div>
+      <div class="reveal">
+        <p class="section-tag">About the Campaign</p>
+        <h2 class="section-title">A Nation's <span>Pledge</span> for Cleanliness</h2>
+        <div class="divider"></div>
+        <p class="section-desc">
+          Swachh Bharat Abhiyan is India's largest-ever cleanliness initiative, launched by
+          Prime Minister Narendra Modi on October 2, 2014 — Mahatma Gandhi's 145th birth anniversary.
+          The mission honours Gandhi ji's dream of a clean and hygienic India.
+        </p>
+        <ul class="timeline">
+          <li>
+            <strong>2014 — Launch</strong>
+            <span>Mission launched at Rajghat with nationwide awareness drive.</span>
+          </li>
+          <li>
+            <strong>2017 — Phase 2</strong>
+            <span>Focus on Solid Waste Management and urban sanitation.</span>
+          </li>
+          <li>
+            <strong>2019 — ODF India</strong>
+            <span>India declared Open Defecation Free by October 2019.</span>
+          </li>
+          <li>
+            <strong>2021 — Swachh Bharat 2.0</strong>
+            <span>Expanded to achieve ODF Plus status in all villages.</span>
+          </li>
+          <li>
+            <strong>Today — Ongoing</strong>
+            <span>Youth & schools leading the clean India movement.</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TIPS -->
+<section id="tips" class="section">
+  <div class="container">
+    <p class="section-tag reveal">Daily Cleanliness Tips</p>
+    <h2 class="section-title reveal">Simple Steps, <span>Big Impact</span></h2>
+    <div class="divider reveal"></div>
+    <p class="section-desc reveal">Students and citizens can follow these easy habits every day to contribute to a cleaner India.</p>
+    <div class="tips-grid">
+      <div class="tip-card reveal">
+        <span class="tip-icon">🗑️</span>
+        <h3>Waste Segregation</h3>
+        <p>Separate wet (kitchen) waste from dry waste and e-waste at home. Use the correct coloured dustbins — green for wet, blue for dry, red for hazardous.</p>
+      </div>
+      <div class="tip-card reveal">
+        <span class="tip-icon">🚿</span>
+        <h3>Personal Hygiene</h3>
+        <p>Wash hands with soap for at least 20 seconds before meals and after using the toilet. Good personal hygiene prevents disease and keeps communities healthy.</p>
+      </div>
+      <div class="tip-card reveal">
+        <span class="tip-icon">🏫</span>
+        <h3>Campus Cleanliness</h3>
+        <p>Never litter inside or outside school/college. Pick up any litter you see and encourage friends to use the dustbin. Keep classrooms and playgrounds tidy.</p>
+      </div>
+      <div class="tip-card reveal">
+        <span class="tip-icon">🌊</span>
+        <h3>Water Conservation</h3>
+        <p>Turn off taps while brushing. Report leaking pipes to authorities. Avoid throwing waste into rivers or lakes — keep our water bodies clean.</p>
+      </div>
+      <div class="tip-card reveal">
+        <span class="tip-icon">♻️</span>
+        <h3>Reduce & Reuse</h3>
+        <p>Carry a cloth bag when shopping. Say no to single-use plastic. Reuse containers and bottles to reduce the amount of waste that goes to landfill.</p>
+      </div>
+      <div class="tip-card reveal">
+        <span class="tip-icon">🌱</span>
+        <h3>Green Spaces</h3>
+        <p>Plant trees in your neighbourhood. Compost kitchen waste to make natural fertiliser. A greener environment means cleaner air and a healthier community.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery" class="section">
+  <div class="container">
+    <p class="section-tag reveal">Gallery</p>
+    <h2 class="section-title reveal">Cleanliness <span>in Action</span></h2>
+    <div class="divider reveal"></div>
+    <p class="section-desc reveal">Photos of cleanliness activities and awareness drives across India.</p>
+    <div class="gallery-grid reveal">
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?w=800&q=80" alt="Clean India Drive"/>
+        <div class="gallery-overlay"><span>🌿 Nationwide Clean Drive</span></div>
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1530077786082-98081a7c3c41?w=500&q=80" alt="Waste Segregation"/>
+        <div class="gallery-overlay"><span>♻️ Waste Segregation</span></div>
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=500&q=80" alt="Clean Himalaya"/>
+        <div class="gallery-overlay"><span>🏔️ Clean Himalaya</span></div>
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1473893604213-3df9c15611c0?w=500&q=80" alt="Beach Clean-up"/>
+        <div class="gallery-overlay"><span>🏖️ Beach Clean-up</span></div>
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1515150144380-bca9f1650ed9?w=500&q=80" alt="Tree Plantation"/>
+        <div class="gallery-overlay"><span>🌳 Tree Plantation</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GET INVOLVED -->
+<section id="involved" class="section">
+  <div class="container">
+    <p class="section-tag reveal">Get Involved</p>
+    <h2 class="section-title reveal">Be the <span style="color:var(--gold)">Change</span></h2>
+    <div class="divider reveal" style="background:linear-gradient(90deg,var(--gold),var(--white))"></div>
+    <p class="section-desc reveal">Join millions of Indians making a difference every single day.</p>
+    <div class="involved-grid">
+      <div class="involve-card reveal">
+        <span class="i-icon">🧹</span>
+        <h3>Cleanliness Drives</h3>
+        <p>Participate in Shramdaan — community clean-up events in your locality, park, or school campus.</p>
+      </div>
+      <div class="involve-card reveal">
+        <span class="i-icon">🤝</span>
+        <h3>Volunteer</h3>
+        <p>Register as a Swachhata Doot (Cleanliness Ambassador) and spread awareness in your neighbourhood.</p>
+      </div>
+      <div class="involve-card reveal">
+        <span class="i-icon">📢</span>
+        <h3>Awareness Campaigns</h3>
+        <p>Organise poster-making competitions, nukkad nataks, and social media challenges for clean India.</p>
+      </div>
+      <div class="involve-card reveal">
+        <span class="i-icon">🏫</span>
+        <h3>School Programs</h3>
+        <p>Lead eco-clubs in your school and involve students in waste management and cleanliness pledges.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="section">
+  <div class="container">
+    <p class="section-tag reveal">Contact / Feedback</p>
+    <h2 class="section-title reveal">Share Your <span>Suggestions</span></h2>
+    <div class="divider reveal"></div>
+    <div class="contact-wrap">
+      <div class="contact-info reveal">
+        <h3>We'd love to hear from you</h3>
+        <p>Your ideas and feedback help us make the Swachh Bharat mission stronger. Every voice counts in building a cleaner India.</p>
+        <div class="contact-fact">
+          <div class="cf-icon">📞</div>
+          <div><strong>Helpline</strong><p>1800-11-1981 (Toll Free)</p></div>
+        </div>
+        <div class="contact-fact">
+          <div class="cf-icon">📧</div>
+          <div><strong>Email</strong><p>swachh@india.gov.in</p></div>
+        </div>
+        <div class="contact-fact">
+          <div class="cf-icon">🌐</div>
+          <div><strong>Website</strong><p>swachhbharatmission.gov.in</p></div>
+        </div>
+        <div class="contact-fact">
+          <div class="cf-icon">🏛️</div>
+          <div><strong>Ministry</strong><p>Ministry of Jal Shakti, New Delhi</p></div>
+        </div>
+      </div>
+      <div class="feedback-form reveal">
+        <h3>💬 Send Feedback</h3>
+        <div class="form-group">
+          <label>Your Name</label>
+          <input type="text" id="fname" placeholder="e.g. Rahul Sharma"/>
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" id="femail" placeholder="you@example.com"/>
+        </div>
+        <div class="form-group">
+          <label>Category</label>
+          <select id="fcategory">
+            <option value="">— Select Category —</option>
+            <option>General Suggestion</option>
+            <option>Report Dirty Area</option>
+            <option>Volunteer Registration</option>
+            <option>School / College Program</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Your Message</label>
+          <textarea id="fmessage" placeholder="Write your feedback or suggestion here…"></textarea>
+        </div>
+        <button class="submit-btn" onclick="submitForm()">🇮🇳 Submit Feedback</button>
+        <div class="success-msg" id="successMsg">
+          🎉 Thank you! Your feedback has been submitted. Jai Hind!
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="tricolor-bar"></div>
+  <div class="footer-logo">Swachh <span>Bharat</span> Abhiyan</div>
+  <div class="footer-links">
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#tips">Tips</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#involved">Get Involved</a>
+    <!-- <a href="#contact">Contact</a> -->
+  </div>
+  <p>© 2024 Swachh Bharat Abhiyan &nbsp;|&nbsp; <em>"Ek kadam Swachhata ki aur"</em></p>
+</footer>
+
+<!-- SCROLL TOP -->
+<button id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+  // Mobile nav toggle
+  function toggleNav() {
+    document.getElementById('navLinks').classList.toggle('open');
+  }
+
+  // Close nav on link click
+  document.querySelectorAll('.nav-links a').forEach(a => {
+    a.addEventListener('click', () => {
+      document.getElementById('navLinks').classList.remove('open');
+    });
+  });
+
+  // Scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  revealEls.forEach(el => observer.observe(el));
+
+  // Scroll top button
+  const scrollBtn = document.getElementById('scrollTop');
+  window.addEventListener('scroll', () => {
+    scrollBtn.classList.toggle('visible', window.scrollY > 400);
+  });
+
+  // Form submit
+  function submitForm() {
+    const name = document.getElementById('fname').value.trim();
+    const email = document.getElementById('femail').value.trim();
+    const msg = document.getElementById('fmessage').value.trim();
+    if (!name || !email || !msg) {
+      alert('Please fill in your name, email, and message before submitting.');
+      return;
+    }
+    document.getElementById('successMsg').style.display = 'block';
+    document.getElementById('fname').value = '';
+    document.getElementById('femail').value = '';
+    document.getElementById('fcategory').value = '';
+    document.getElementById('fmessage').value = '';
+    setTimeout(() => document.getElementById('successMsg').style.display = 'none', 5000);
+  }
+
+  // Smooth active nav highlight
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 80) current = s.id;
+    });
+    navLinks.forEach(a => {
+      a.style.color = a.getAttribute('href') === '#' + current ? 'var(--saffron)' : '';
+    });
+  });
+</script>
+</body>
+</html>
